@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>PIDGIN AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">P</span><div><strong>PIDGIN AI</strong><small>Your Nigerian AI assistant</small></div></div>
+      <button class="new-chat" id="newChat">＋ <span>New chat</span></button>
+      <div class="side-label">RECENT CONVERSATION</div>
+      <div class="history-note">Your current chat is saved in this browser.</div>
+      <div class="sidebar-bottom">
+        <button class="side-action" id="themeToggle">◐ <span>Switch theme</span></button>
+        <button class="side-action" id="clearChat">⌫ <span>Clear conversation</span></button>
+        <div class="privacy-note">Your Groq key stays on the server. Chat history is stored locally in this browser.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div><strong>PIDGIN AI</strong><span class="online-dot"></span><small>AI assistant</small></div>
+        <div class="topbar-right"><span class="status">● Ready</span></div>
+      </header>
+
+      <section class="chat-area" id="chatArea" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">P</div>
+          <p class="eyebrow">WELCOME TO PIDGIN AI</p>
+          <h1>How far? <span>Wetin we dey solve today?</span></h1>
+          <p class="welcome-copy">Ask a question, learn something new, or just have a conversation. I go try my best to give you a clear and honest answer.</p>
+          <div class="suggestions">
+            <button class="suggestion">Explain how the internet works</button>
+            <button class="suggestion">Teach me Python from the beginning</button>
+            <button class="suggestion">Give me ideas for a small project</button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <section class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" maxlength="8000" placeholder="Message PIDGIN AI..." aria-label="Your message"></textarea>
+          <button class="send-button" id="sendButton" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <p class="disclaimer">PIDGIN AI can make mistakes. Verify important information.</p>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
